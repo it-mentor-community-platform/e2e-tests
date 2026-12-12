@@ -38,6 +38,9 @@ public abstract class E2eTestBase {
     protected static final String MENTOR_SERVICE_PROGRAMMING_LANGUAGES_TABLE = "mentor_service.programming_languages";
     protected static final String MENTOR_SERVICE_MENTORS_SERVICES_TABLE = "mentor_service.mentors_services";
     protected static final String MENTOR_SERVICE_SERVICES_TABLE = "mentor_service.services";
+    protected static final String INTERVAL_REPETITION_SERVICE_QUESTIONS_TABLE = "interval_repetition_service.questions";
+    protected static final String INTERVAL_REPETITION_SERVICE_CATEGORIES_TABLE = "interval_repetition_service.categories";
+    protected static final String INTERVAL_REPETITION_SERVICE_SPECIALIZATIONS_TABLE = "interval_repetition_service.specializations";
 
     protected static final String BOT_ADAPTER_TELEGRAM_BOT_TASKS_TABLE = "telegram_bot_adapter.telegram_bot_tasks";
     protected static final String AUTH_USER_CREATED_TOPIC = "auth.user.created";
@@ -87,6 +90,8 @@ public abstract class E2eTestBase {
     protected GenericContainer<?> jobMarketAnalytics;
     @Autowired
     protected GenericContainer<?> telegramBotAdapter;
+    @Autowired
+    protected GenericContainer<?> intervalRepetitionService;
     @Autowired
     protected TestRestTemplate testRestTemplate;
     @Autowired

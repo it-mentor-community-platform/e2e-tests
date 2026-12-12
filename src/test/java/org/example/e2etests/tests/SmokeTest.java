@@ -23,5 +23,6 @@ class SmokeTest extends E2eTestBase {
         assertThat(mentorService.isRunning()).as("mentor-service").isTrue();
         assertThat(jobMarketAnalytics.isRunning()).as("job-market-analytics-service").isTrue();
         assertThat(telegramBotAdapter.isRunning()).as("telegram-bot-adapter").isTrue();
+        assertThat(intervalRepetitionService.isRunning()).as("interval-repetition-service").isTrue();
     }
 }

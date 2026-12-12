@@ -218,6 +218,22 @@ public class TestcontainersConfig {
                 .dependsOn(postgres, kafka);
     }
 
+    @Bean
+    GenericContainer<?> intervalRepetitionService(Network network, PostgreSQLContainer<?> postgres, KafkaContainer kafka) {
+        String imagePath = "interval-repetition-service/interval-repetition-service";
+        String serviceName = imagePath.substring(imagePath.lastIndexOf('/') + 1);
+
+        return new GenericContainer<>(GHCR + "/" + imagePath + ":" + tags.getIntervalRepetitionService())
+                .withNetwork(network)
+                .withImagePullPolicy(PullPolicy.alwaysPull())
+                .withEnv("SPRING_PROFILES_ACTIVE", "local-stack")
+                .withEnv("SPRING_KAFKA_BOOTSTRAP_SERVERS", "kafka:19092")
+                .withExposedPorts(8080)
+                .withLogConsumer(new Slf4jLogConsumer(LoggerFactory.getLogger(serviceName)))
+                .withNetworkAliases("interval-repetition-service")
+                .dependsOn(postgres, kafka);
+    }
+
     private String resolveTag(String serviceTag) {
         return Optional.ofNullable(serviceTag)
                 .filter(t -> !t.isBlank())

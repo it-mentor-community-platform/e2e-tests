@@ -16,4 +16,5 @@ class DockerImageTagsProperties {
     private String mentorService;
     private String jobMarketAnalyticsService;
     private String telegramBotAdapter;
+    private String intervalRepetitionService;
 }
