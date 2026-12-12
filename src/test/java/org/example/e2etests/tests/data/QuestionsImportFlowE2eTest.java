@@ -37,15 +37,6 @@ public class QuestionsImportFlowE2eTest extends E2eTestBase {
 
         importerClient.importByType(DataImportType.QUESTIONS);
 
-        executeWithAwait(60, () ->
-                assertTableHasRecords(INTERVAL_REPETITION_SERVICE_QUESTIONS_TABLE)
-        );
-    }
-
-    private void executeWithAwait(int second, ThrowingRunnable throwingRunnable) {
-        await()
-                .atMost(Duration.ofSeconds(second))
-                .pollInterval(Duration.ofSeconds(3))
-                .untilAsserted(throwingRunnable);
+        assertTableHasRecords(INTERVAL_REPETITION_SERVICE_QUESTIONS_TABLE);
     }
 }
