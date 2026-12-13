@@ -83,9 +83,20 @@ public class GoogleSheetsClient {
     }
 
     public List<List<Object>> readSheet(String spreadsheetId, String range) throws IOException {
+        return readSheet(spreadsheetId, range, "FORMATTED_VALUE");
+    }
+
+    public List<List<Object>> readSheetWithFormulas(String spreadsheetId, String range) throws IOException {
+        return readSheet(spreadsheetId, range, "FORMULA");
+    }
+
+    private List<List<Object>> readSheet(String spreadsheetId, String range, String valueRenderOption)
+            throws IOException {
         ValueRange result = sheetsService.spreadsheets().values()
                 .get(spreadsheetId, range)
+                .setValueRenderOption(valueRenderOption)
                 .execute();
+
         return result.getValues();
     }
 
