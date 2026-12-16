@@ -31,6 +31,8 @@ public abstract class E2eTestBase {
     protected static final String PROFILE_SERVICE_PROFILES_TABLE = "profile_service.profiles";
     protected static final String PROFILE_SERVICE_PROFILES_DETAILS_TABLE = "profile_service.profiles_details";
     protected static final String PROFILE_SERVICE_PROJECT_TABLE = "profile_service.project";
+    protected static final String PROFILE_SERVICE_REVIEWS_TABLE = "profile_service.reviews";
+    protected static final String PROFILE_SERVICE_ACHIEVEMENTS_TABLE = "profile_service.achievements";
     protected static final String MENTOR_SERVICE_MENTORS_TABLE = "mentor_service.mentors";
     protected static final String MENTOR_SERVICE_GUARANTEED_REVIEWS_PRICES_TABLE = "mentor_service.guaranteed_reviews_prices";
     protected static final String MENTOR_SERVICE_MENTOR_DESCRIPTIONS_TABLE = "mentor_service.mentor_descriptions";
