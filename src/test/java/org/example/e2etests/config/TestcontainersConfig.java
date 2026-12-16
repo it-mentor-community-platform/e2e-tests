@@ -218,6 +218,13 @@ public class TestcontainersConfig {
                 .dependsOn(postgres, kafka);
     }
 
+    @Bean
+    GenericContainer<?> intervalRepetitionService(Network network, PostgreSQLContainer<?> postgres, KafkaContainer kafka) {
+        return springService("interval-repetition-service/interval-repetition-service", resolveTag(tags.getIntervalRepetitionService()), network)
+                .withNetworkAliases("interval-repetition-service")
+                .dependsOn(postgres, kafka);
+    }
+
     private String resolveTag(String serviceTag) {
         return Optional.ofNullable(serviceTag)
                 .filter(t -> !t.isBlank())

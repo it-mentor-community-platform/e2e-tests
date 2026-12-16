@@ -40,6 +40,10 @@ on:
         description: 'Docker tag for telegram-bot-adapter'
         required: false
         type: string
+      interval_repetition_service_tag:
+        description: 'Docker tag for interval-repetition-service'
+        required: false
+        type: string
 
 
 permissions:
@@ -111,6 +115,10 @@ jobs:
           TELEGRAM_BOT_ADAPTER_DOCKER_IMAGE_TAG: >-
             ${{ github.event.inputs.telegram_bot_adapter_tag
                 || github.event.client_payload.telegram_bot_adapter_tag
+                || '${TESTCONTAINER_DOCKER_IMAGES_TAG}' }}
+          INTERVAL_REPETITION_SERVICE_DOCKER_IMAGE_TAG: >-
+            ${{ github.event.inputs.interval_repetition_service_tag
+                || github.event.client_payload.interval_repetition_service_tag
                 || '${TESTCONTAINER_DOCKER_IMAGES_TAG}' }}
 
           TESTCONTAINER_DOCKER_IMAGES_TAG: ${{ vars.TESTCONTAINER_DOCKER_IMAGES_TAG || 'dev' }}
