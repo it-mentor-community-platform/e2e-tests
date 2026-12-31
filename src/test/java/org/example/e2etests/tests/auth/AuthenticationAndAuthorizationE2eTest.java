@@ -46,6 +46,8 @@ class AuthenticationAndAuthorizationE2eTest extends E2eTestBase {
         String accessToken = authenticateViaTelegram(telegramInitData);
         Claims claims = parseJwt(accessToken);
         Long telegramUserId = extractTelegramUserIdFrom(claims);
+        String telegramUserName = extractTelegramUserName(claims);
+        assertThat(telegramUserName).isNotBlank();
 
         assertUserRole(claims);
         Awaitility.await()
@@ -60,7 +62,7 @@ class AuthenticationAndAuthorizationE2eTest extends E2eTestBase {
                 );
 
         assertUserPersistedInDatabase(telegramUserId);
-        assertProfilePersistedInDatabase(telegramUserId);
+        assertProfilePersistedInDatabase(telegramUserId, telegramUserName);
         assertKafkaEventPublished();
     }
 
@@ -145,6 +147,10 @@ class AuthenticationAndAuthorizationE2eTest extends E2eTestBase {
                 });
     }
 
+    private String extractTelegramUserName(Claims claims) {
+        return claims.get("telegram_username", String.class);
+    }
+
     private String authenticateViaTelegram(String telegramInitData) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -200,12 +206,24 @@ class AuthenticationAndAuthorizationE2eTest extends E2eTestBase {
         assertThat(user).containsEntry("telegram_user_id", telegramUserId);
     }
 
-    private void assertProfilePersistedInDatabase(Long telegramUserId) {
-        Map<String, Object> profile = jdbcTemplate.queryForMap(
-                "SELECT * FROM profile_service.profiles WHERE telegram_user_id = ?",
-                telegramUserId
+    private void assertProfilePersistedInDatabase(Long telegramUserId, String telegramUserName) {
+        Map<String, Object> detail = jdbcTemplate.queryForMap(
+                """
+                SELECT pd.detail_name, pd.detail_value
+                FROM profile_service.profiles p
+                JOIN profile_service.profiles_details pd  ON p.id = pd.profile_id
+                WHERE p.telegram_user_id = ?
+                  AND pd.detail_name = ?
+                  AND pd.detail_value = ?
+                """,
+                telegramUserId,
+                "telegram_url",
+                telegramUserName
         );
-        assertThat(profile).containsEntry("telegram_user_id", telegramUserId);
+
+        assertThat(detail)
+                .containsEntry("detail_name", "telegram_url")
+                .containsEntry("detail_value", telegramUserName);
     }
 
     private void assertKafkaEventPublished() {
